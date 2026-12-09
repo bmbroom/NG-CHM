@@ -202,7 +202,7 @@
 
   const helper = EXEC.genSubCommandHelp (heatmapCommands);
 
-  UTIL.registerCommand ("heatmap", heatmapCommand, helper);
+  UTIL.registerCommand ("heatmap", heatmapCommand, helper, heatmapCommands);
 
   function heatmapCommand(req, res, next) {
     EXEC.doSubCommand (heatmapCommands, helper, req, res, next);

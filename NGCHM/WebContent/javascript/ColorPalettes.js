@@ -426,7 +426,7 @@
     next();
   }
 
-  UTIL.registerCommand ("preset", presetCommand, helper);
+  UTIL.registerCommand ("preset", presetCommand, helper, presetCommands);
 
   function presetCommand(req, res, next) {
     EXEC.doSubCommand (presetCommands, helper, req, res, next);

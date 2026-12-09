@@ -25,7 +25,32 @@ and matrix manager to save and reopen generated single- and multi-map archives.
 | Linkout result display | Result printing is off by default. Enabling it does not change the returned value. Output-only commands and errors still write messages. |
 | Linkout text and structured objects | Text is read as characters, so `heatmap …` reports an unknown command `h`. An object throws `TypeError`. Neither behavior is a contract to preserve. |
 
-Keep this baseline separate from fixes. For each later fix, first add a test
-for the intended behavior and run it against the still-unfixed code. When a
-slice intentionally adds a supported input form or changes an existing
-contract, replace the corresponding parent-only assertion in that slice.
+Keep characterization separate from fixes. Add regression tests against the
+old code before intentional changes. Stage 3 replaces the two parent-only
+linkout input assertions: text and structured legacy-token requests now work.
+
+## Stage 3 route engine
+
+`route-engine.test.mjs` covers the synchronous `NgChm.EXEC.execCommand(input,
+options)` entry point. Input is command text, a string token array, or a
+structured request. Registered groups select a route using
+`arguments.subCommand`; their parser turns positional input into named
+arguments. Both forms run the same `middleware` functions, which validate or
+normalize arguments without reading or changing viewer state. Only `execute`
+changes viewer state or produces a result. Route callbacks must be synchronous.
+
+```js
+// Unmigrated commands use this temporary bridge, not a named-argument schema.
+NgChm.EXEC.execCommand({ command: 'heatmap', arguments: { tokens: ['get-labels', 'row'] } });
+```
+
+The envelope has `status` (`success`, `parsed`, or `error`), normalized
+`input.inputJSON` when available, and `result` (undefined for commands with no
+return value). Failures have an `error` with `code` and `message`. The linkout
+adapter still returns the raw result rather than the envelope. The optional
+output sink uses `write`, `error`, `indent`, and `unindent`; `showResult` controls
+only result printing. `parseOnly: true` runs no execution handler and produces
+no output. For an unmigrated command it checks input shape and the registered
+subcommand, but does not run command-specific legacy middleware. Named input
+validation for those commands moves over with each family. There is no pending
+status, asynchronous callback, or completion protocol in this stage.

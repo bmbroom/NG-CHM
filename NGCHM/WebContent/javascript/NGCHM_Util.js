@@ -1346,16 +1346,17 @@
   UTIL.cmdRegistry = new Map();
 
   // CLASS Command.
-  function Command (name, route, help) {
+  function Command (name, route, help, subCommands) {
     this.name = name;
     this.route = route;
     this.help = help;
+    this.subCommands = subCommands;
   }
 
-  UTIL.registerCommand = function registerCommand (commandName, commandFn, helpFn) {
+  UTIL.registerCommand = function registerCommand (commandName, commandFn, helpFn, subCommands) {
     commandFn = Array.isArray(commandFn) ? commandFn : [commandFn];
     helpFn = Array.isArray(helpFn) ? helpFn : [helpFn];
-    UTIL.cmdRegistry.set(commandName, new Command (commandName, commandFn, helpFn));
+    UTIL.cmdRegistry.set(commandName, new Command (commandName, commandFn, helpFn, subCommands));
   };
 
   UTIL.writeKnownCommands = function writeKnownCommands (req, res) {

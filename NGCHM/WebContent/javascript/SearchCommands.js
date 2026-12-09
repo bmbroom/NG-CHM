@@ -205,7 +205,7 @@
     next();
   }
 
-  UTIL.registerCommand ("search", searchCommand, helper);
+  UTIL.registerCommand ("search", searchCommand, helper, searchCommands);
 
   function searchCommand(req, res, next) {
     EXEC.doSubCommand (searchCommands, helper, req, res, next);

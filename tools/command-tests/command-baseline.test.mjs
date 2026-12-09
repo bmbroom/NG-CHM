@@ -71,21 +71,20 @@ test('linkouts.execCommand returns undefined and reports an unknown command', ()
   assertIncludesLine(messages.logs, 'Available commands:');
 });
 
-test('parent baseline: linkouts.execCommand does not parse text input', () => {
+test('linkouts.execCommand accepts text and preserves the raw return value', () => {
   const { linkouts, messages } = loadCommands();
-
-  assert.equal(linkouts.execCommand('heatmap get-labels column'), undefined);
-  assert.deepEqual(messages.errors, ['Unknown command: h']);
+  assert.deepEqual(Array.from(linkouts.execCommand('heatmap get-labels --map "Second Map" column')), columnLabels);
+  assert.deepEqual(messages, { logs: [], errors: [] });
 });
 
-test('parent baseline: linkouts.execCommand does not accept a structured command', () => {
+test('linkouts.execCommand accepts the legacy token bridge in a structured command', () => {
   const { linkouts, messages } = loadCommands();
   const command = {
     command: 'heatmap',
-    arguments: { subCommand: 'get-labels', mapName: 'Second Map', axis: 'column' },
+    arguments: { tokens: tokens.slice(1) },
   };
 
-  assert.throws(() => linkouts.execCommand(command), { name: 'TypeError' });
+  assert.deepEqual(Array.from(linkouts.execCommand(command)), columnLabels);
   assert.deepEqual(messages, { logs: [], errors: [] });
 });
 

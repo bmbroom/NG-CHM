@@ -615,7 +615,7 @@
 
   const helper = [ EXEC.genSubCommandHelp (covarCommands) ];
 
-  UTIL.registerCommand ("covar", covarCommand, helper);
+  UTIL.registerCommand ("covar", covarCommand, helper, covarCommands);
 
   function covarCommand(req, res, next) {
     if (!req.heatMap) req.heatMap = MMGR.getHeatMap();

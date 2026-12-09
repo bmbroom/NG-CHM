@@ -165,7 +165,7 @@ var linkoutsVersion = "undefined";
     showLinkoutOutput = show;
   };
   linkouts.execCommand = function (args) {
-    return EXEC.execCommand (args, UTIL.consoleOutput, showLinkoutOutput);
+    return EXEC.runCommand (args, UTIL.consoleOutput, showLinkoutOutput);
   };
 
   linkouts.addSearchOption = function addSearchOption (searchOption) {

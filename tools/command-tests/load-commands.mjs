@@ -72,6 +72,7 @@ export function loadCommands(globals = {}) {
     },
     location: { search: '' },
     navigator: { userAgent: 'Chrome' },
+    structuredClone,
     addEventListener() {},
     removeEventListener() {},
     console: {

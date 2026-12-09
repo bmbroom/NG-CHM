@@ -10,6 +10,7 @@ const commandScripts = new Set([
   'CommandParser.js',
   'ExecCommand.js',
   'ColorPalettes.js',
+  'PluginInstanceManager.js',
   'Linkout.js',
   'CommandMode.js',
   'HeatMapCommands.js',
@@ -27,7 +28,7 @@ const scripts = Array.from(
   return [name, new Script(readFileSync(url, 'utf8'), { filename: fileURLToPath(url) })];
 });
 
-export function loadCommands() {
+export function loadCommands(globals = {}) {
   const elements = new Map();
   const messages = { logs: [], errors: [] };
   const buttons = new Map();
@@ -78,6 +79,7 @@ export function loadCommands() {
       warn: (...args) => messages.logs.push(args.join(' ')),
       error: (...args) => messages.errors.push(args.join(' ')),
     },
+    ...globals,
   });
   context.window = context;
 
@@ -114,6 +116,7 @@ export function loadCommands() {
   messages.errors.length = 0;
 
   return {
+    NgChm: context.NgChm,
     messages,
     linkouts: context.linkouts,
     runDialog(commandText) {

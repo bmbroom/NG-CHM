@@ -1,17 +1,21 @@
-# Command behavior baseline
+# Command reorganization tests
 
 Run from the repository root with Node.js 20 or newer. No install, browser, or
 heatmap download is needed.
 
 ```sh
-node --test tools/command-tests/command-baseline.test.mjs
+node --test tools/command-tests/*.test.mjs
 ```
 
-This suite records behavior at `2ddb9a86678a7126f3e679c184557d7bd080e5ab`,
+`command-baseline.test.mjs` records behavior at `2ddb9a86678a7126f3e679c184557d7bd080e5ab`,
 the parent of the command-reorganization WIP. It runs the checkout's viewer
 command modules, including the lexer, dialog, and linkout adapter, in a fresh
 Node VM for each case. The DOM, viewer services, and two heatmaps are fixtures.
 This is a command-layer test, not a browser, rendering, build, or archive test.
+
+`nonce.test.mjs` exercises the shared and legacy nonce exports and the plugin
+iframe initialization paths. `archive.test.mjs` uses the viewer's ZIP library
+and matrix manager to save and reopen generated single- and multi-map archives.
 
 | Surface | Behavior on the parent |
 | --- | --- |

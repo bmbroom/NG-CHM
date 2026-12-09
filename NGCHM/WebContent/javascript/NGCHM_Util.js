@@ -977,6 +977,13 @@
     UTIL.defaultNgchmWidget = path;
   };
 
+  // Create a random nonce using the encoding expected by plugins and the builder.
+  UTIL.getNewNonce = function getNewNonce() {
+    const bytes = new Uint8Array(16);
+    window.crypto.getRandomValues(bytes);
+    return Array.from(bytes, (byte) => byte.toString(16)).join("");
+  };
+
   /**********************************************************************************
    * FUNCTION - embedExpandableMap: This function constructs the html for embedding
    * a heat map widget within an iFrame object.  It takes a javascript object (options)
